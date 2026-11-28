@@ -1,0 +1,7 @@
+﻿,cấp thiếu (chu kỳ),cấp thừa (chu kỳ),đúng (chu kỳ),lượng thiếu (instance),lượng thừa (instance),CPU không đáp ứng,chi phí (instance-chu kỳ),loss
+Oracle (biết trước tải),0.0,0.0,113.0,0.0,0.0,0.0,154.0,0.0
+Static (đỉnh p90 train+val),4.0,102.0,7.0,9.0,194.0,26.439,339.0,239.0
+Reactive,6.0,97.0,10.0,13.0,155.0,37.327,296.0,220.0
+Predictive – ARIMA,4.0,102.0,7.0,9.0,194.0,26.439,339.0,239.0
+Predictive – XGBoost,4.0,102.0,7.0,9.0,198.0,26.439,343.0,243.0
+Predictive – LSTM,4.0,102.0,7.0,9.0,194.0,26.439,339.0,239.0
