@@ -1,0 +1,12 @@
+# Môi trường đã chạy thành công (Python 3.12.8). Phiên bản lấy từ ô 6.1 của notebook.
+numpy==2.4.6
+pandas==3.1.1
+scikit-learn==1.9.1
+statsmodels==0.15.0
+xgboost==3.4.1
+tensorflow==2.21.0
+matplotlib>=3.8
+seaborn>=0.13
+kagglehub>=0.3
+jupyter
+ipykernel
