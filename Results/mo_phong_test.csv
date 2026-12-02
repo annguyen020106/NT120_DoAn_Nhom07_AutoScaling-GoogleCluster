@@ -1,8 +1,9 @@
 ﻿,cấp thiếu (chu kỳ),cấp thừa (chu kỳ),đúng (chu kỳ),lượng thiếu (instance),lượng thừa (instance),CPU không đáp ứng,chi phí (instance-chu kỳ),loss
 Oracle (biết trước tải),0.0,0.0,113.0,0.0,0.0,0.0,150.0,0.0
 Static-2 (cố định 2 instance),11.0,92.0,10.0,16.0,92.0,3.0771,226.0,172.0
+Static-Optimal (validation),11.0,92.0,10.0,16.0,92.0,3.0771,226.0,172.0
 Static (đỉnh p90 train+val),3.0,102.0,8.0,5.0,194.0,1.0365,339.0,219.0
 Reactive,6.0,96.0,11.0,10.0,136.0,2.0131,276.0,186.0
-Predictive – ARIMA,8.0,96.0,9.0,12.0,147.0,2.3241,285.0,207.0
+Predictive – ARIMA,11.0,92.0,10.0,16.0,92.0,3.0771,226.0,172.0
 Predictive – XGBoost,11.0,92.0,10.0,16.0,92.0,3.0771,226.0,172.0
 Predictive – LSTM,11.0,92.0,10.0,16.0,92.0,3.0771,226.0,172.0

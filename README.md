@@ -1,24 +1,26 @@
-# Đồ án môn học NT120.R12 — Dự báo tải CPU & Auto-Scaling trên Google Cluster Trace 2019
+# Đồ án NT120.R12 – Dự báo tải CPU và Auto-Scaling trên Google Borg 2019
 
-**Nhóm thực hiện:** Nhóm 07 — Lớp NT120.R12 (Nhập môn Trí tuệ Nhân tạo cho Mạng máy tính và An toàn thông tin)
+Nhóm 07 đánh giá ARIMA, XGBoost và LSTM cho dự báo tải CPU một bước, sau đó mô phỏng cấp phát Reactive và Predictive. Các đối chứng gồm Static, Static-2, Static-Optimal, phân vị trượt và Oracle. Notebook có mã, kết quả chạy và phân tích của các thí nghiệm A và B.
 
----
-
-## 1. Giới thiệu
-
-Đồ án nghiên cứu bài toán **dự báo tải CPU một bước thời gian** ($t-1 \rightarrow t$) trên dữ liệu vết cụm máy chủ Google Borg 2019 và đánh giá hiệu quả khi đưa dự báo vào **bộ điều khiển Auto-Scaling** (so sánh chính sách `Reactive`, `Predictive`, `Static` / `Static-2`, `Phân vị trượt` và `Oracle`).
-
----
-
-## 2. Cấu trúc thư mục & Thư mục khởi chạy
+## Cấu trúc
 
 ```text
-NT120-DoAn-Nhom07/
+Project/
 ├── Notebooks/
-│   └── NT120_DoAn_Nhom07_AutoScalingGoogleCluster_v4.ipynb
-├── data/
-│   └── borg_traces_data.csv        # Đặt file CSV tại đây (hoặc tải tự động qua kagglehub)
-├── Images/                         # Tự động sinh khi chạy notebook (biểu đồ .png 300 dpi)
-├── Results/                        # Tự động sinh khi chạy notebook (bảng kết quả .csv)
+│   └── NNT120_DoAn_Nhom07_AutoScalingGoogleCluster.ipynb
+├── Results/
+├── Images/
+│   ├── 01.png
+│   ├── 02.png
+│   └── ... 09.png
 ├── requirements.txt
 └── README.md
+```
+
+## Chạy lại
+
+1. Dùng môi trường Python 3.12 đã cài các thư viện trong `requirements.txt`.
+2. Đặt `BORG_CSV` trỏ tới `borg_traces_data.csv` bản 1 nếu đã tải, hoặc đặt CSV cạnh notebook hay tại gốc `Project`. KaggleHub dùng cache của `derrickmwiti/google-2019-cluster-sample/versions/1` nếu có. Khi lần tải đầu gặp HTTP 429, dùng CSV bản 1 có sẵn qua một trong hai cách trên.
+3. Mở notebook từ thư mục `Project` hoặc `Project/Notebooks`, khởi động kernel mới và chọn **Run All**.
+
+Notebook ghi sáu bảng CSV chính vào `Project/Results/` và chín biểu đồ vào `Project/Images/`. Các bảng kiểm tra chi tiết, cấu hình thực nghiệm và kết luận nằm trong output của notebook.

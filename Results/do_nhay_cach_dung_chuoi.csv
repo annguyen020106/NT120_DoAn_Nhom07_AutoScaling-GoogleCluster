@@ -1,7 +1,7 @@
-﻿cách gom,nội suy,chu kỳ trống,tương quan với y (chu kỳ thật),ACF(1),Reactive (q=0.90),Static (q=0.90),Static-2 (q=0.90),Phân vị trượt 24 (q=0.90),Reactive (q*),Static (q*),Static-2 (q*),Phân vị trượt 24 (q*)
-duration_weighted,seasonal_hod,2,1.0,0.0401,186.0,219.0,172.0,186.0,184.0,172.0,172.0,196.0
-duration_weighted,ffill,2,1.0,0.0401,186.0,219.0,172.0,186.0,184.0,172.0,172.0,196.0
-duration_weighted,linear,2,1.0,0.0408,186.0,219.0,172.0,186.0,184.0,172.0,172.0,196.0
-end_time,seasonal_hod,2,0.9345,0.0573,219.0,235.0,188.0,211.0,191.0,188.0,188.0,218.0
-start_time,seasonal_hod,2,0.9828,0.056,220.0,239.0,192.0,205.0,200.0,192.0,192.0,216.0
-start_time,linear,2,0.9828,0.0566,220.0,239.0,192.0,205.0,200.0,192.0,192.0,216.0
+﻿cách gom,nội suy,chu kỳ trống,tương quan với chuỗi hồi cứu (cùng chu kỳ thật),ACF(1) offline
+duration_weighted,seasonal_hod,2,1.0,0.0401
+duration_weighted,ffill,2,1.0,0.0401
+duration_weighted,linear,2,1.0,0.0408
+end_time,seasonal_hod,2,0.9345,0.0573
+start_time,seasonal_hod,2,0.9828,0.056
+start_time,linear,2,0.9828,0.0566
