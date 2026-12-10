@@ -1,12 +1,14 @@
-# Môi trường đã chạy thành công (Python 3.12.8). Phiên bản lấy từ ô 6.1 của notebook.
-numpy==2.4.6
-pandas==3.1.1
-scikit-learn==1.9.1
-statsmodels==0.15.0
-xgboost==3.4.1
-tensorflow==2.21.0
+# Notebook đồ án chính (notebooks/NT120_DoAn_Nhom07_DuBaoTaiAutoScaling.ipynb)
+numpy>=2.0
+pandas>=2.2
 matplotlib>=3.8
-seaborn>=0.13
-kagglehub>=0.3
+statsmodels>=0.14
+scikit-learn>=1.4
 jupyter
 ipykernel
+
+# Chỉ cần khi tự trích dữ liệu từ BigQuery (src/fetch_bigquery.py)
+pandas-gbq>=0.23
+google-cloud-bigquery>=3.25
+pydata-google-auth>=1.8
+db-dtypes>=1.2

@@ -1,7 +1,0 @@
-﻿cách gom,nội suy,chu kỳ trống,tương quan với chuỗi hồi cứu (cùng chu kỳ thật),ACF(1) offline
-duration_weighted,seasonal_hod,2,1.0,0.0401
-duration_weighted,ffill,2,1.0,0.0401
-duration_weighted,linear,2,1.0,0.0408
-end_time,seasonal_hod,2,0.9345,0.0573
-start_time,seasonal_hod,2,0.9828,0.056
-start_time,linear,2,0.9828,0.0566
