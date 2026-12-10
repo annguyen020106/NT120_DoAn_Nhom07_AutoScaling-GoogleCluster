@@ -1,0 +1,21 @@
+# Dữ liệu: tái tạo được bằng src/fetch_bigquery.py (BigQuery)
+# hoặc tải lại theo data/rossi2023/NGUON.txt (repo nguồn không ghi giấy phép)
+data/
+
+# Bài báo PDF: có bản quyền và nặng (~85 MB).
+# Chỉ commit tai_lieu/DANH_MUC_BAI_BAO.md (có link DOI/arXiv để tải lại).
+tai_lieu/bai_bao/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
