@@ -1,6 +1,6 @@
 # Đồ án NT120.R12 – Dự báo tải CPU và Auto-Scaling trên Google Borg 2019
 
-> **Phiên bản 1 (đã đóng băng, tag `v1-kaggle`).** Bản này dùng mẫu Kaggle `derrickmwiti/google-2019-cluster-sample`. Chuỗi tải gom từ mẫu này gần như nhiễu trắng (ACF(1) ≈ 0,04), nên mọi mô hình suy biến thành cấp phát cố định. Nhóm đã làm lại đồ án trong repo riêng `NT120_DoAn_Nhom07_AutoScaling-v2`, dùng chuỗi 5 phút đầy đủ của 8 cell (Rossi et al., 2023) và hồi quy phân vị có tính độ trễ khởi tạo.
+> **Phiên bản 1 (đã đóng băng, tag `v1-kaggle`).** Bản này dùng mẫu Kaggle `derrickmwiti/google-2019-cluster-sample`. Chuỗi tải gom từ mẫu này gần như nhiễu trắng (ACF(1) ≈ 0,04), nên mọi mô hình suy biến thành cấp phát cố định. Nhóm đã làm lại đồ án ở nhánh [`v2`](https://github.com/annguyen020106/NT120_DoAn_Nhom07_AutoScaling-GoogleCluster/tree/v2) của repo này, dùng chuỗi 5 phút đầy đủ của 8 cell (Rossi et al., 2023) và hồi quy phân vị có tính độ trễ khởi tạo.
 
 Nhóm 07 đánh giá ARIMA, XGBoost và LSTM cho dự báo tải CPU một bước, sau đó mô phỏng cấp phát Reactive và Predictive. Các đối chứng gồm Static, Static-2, Static-Optimal, phân vị trượt và Oracle. Notebook có mã, kết quả chạy và phân tích của các thí nghiệm A và B.
 
