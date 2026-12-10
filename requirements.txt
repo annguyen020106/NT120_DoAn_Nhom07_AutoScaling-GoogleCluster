@@ -1,0 +1,14 @@
+# Notebook đồ án chính (notebooks/NT120_DoAn_Nhom07_DuBaoTaiAutoScaling.ipynb)
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+statsmodels>=0.14
+scikit-learn>=1.4
+jupyter
+ipykernel
+
+# Chỉ cần khi tự trích dữ liệu từ BigQuery (src/fetch_bigquery.py)
+pandas-gbq>=0.23
+google-cloud-bigquery>=3.25
+pydata-google-auth>=1.8
+db-dtypes>=1.2
