@@ -3,7 +3,7 @@ numpy>=2.0
 pandas>=2.2
 matplotlib>=3.8
 statsmodels>=0.14
-scikit-learn>=1.4
+scikit-learn==1.6.1   # cố định: kết quả GBR phụ thuộc phiên bản và hệ điều hành (mục 7.2(g))
 jupyter
 ipykernel
 

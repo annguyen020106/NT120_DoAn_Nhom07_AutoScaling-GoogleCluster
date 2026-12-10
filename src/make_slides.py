@@ -229,7 +229,7 @@ for i, (h1, body) in enumerate(flow):
     text(s, 1.4, y, 2.4, 0.8, h1, size=20, bold=True, color=NAVY, anchor=MSO_ANCHOR.MIDDLE)
     text(s, 3.8, y, 8.9, 0.9, body, size=16, anchor=MSO_ANCHOR.MIDDLE)
 notes(s, "An. Giải thích vì sao chọn mô hình theo chi phí trên validation: lần chạy đầu nhóm lỡ chọn theo test, "
-         "sửa lại thì lộ ra một điểm cắt mà GBR thua — kết quả trung thực hơn. "
+         "sửa lại thì thấy GBR không ổn định — kết quả trung thực hơn. "
          "Đối chứng P99 và N-Sigma lấy từ các bộ dự báo của Borg (Bashir et al.).")
 
 # 7. Kết quả chính ------------------------------------------------------------------
@@ -239,7 +239,7 @@ picture(s, "04_chi_phi_test.png", 0.5, 1.75, 8.0, 4.4, "Chi phí cấp phát tr�
 stat(s, 8.9, 1.8, 3.9, "0,945", "chi phí/chu kỳ của QR tuyến tính (Reactive: 1,146)")
 stat(s, 8.9, 3.6, 3.9, "93 vs 176", "chu kỳ cấp thiếu: QR so với Reactive", color=AMBER, big_size=44)
 text(s, 0.6, 6.25, 12.1, 0.7, [[("Cùng thuật toán GBR: ", {"bold": True}),
-     ("dự báo trung bình đắt hơn Reactive 55%, dự báo phân vị rẻ hơn 3%. Mục tiêu học quan trọng hơn độ phức tạp mô hình.", {})]],
+     ("dự báo trung bình đắt hơn Reactive khoảng 55%, dự báo phân vị gần ngang Reactive. Mục tiêu học quan trọng hơn độ phức tạp mô hình.", {})]],
      size=15, color=INK)
 notes(s, "An. Đọc biểu đồ từ dưới lên. M1 (giảm ≥ 10%) và M2 (không cấp thiếu nhiều hơn Reactive) đều đạt. "
          "Về RMSE, mô hình tốt nhất chỉ hơn Naive 7% — nếu chấm bằng RMSE sẽ bỏ lỡ lợi ích này.")
@@ -257,14 +257,14 @@ notes(s, "Hậu. Chỉ vào các đoạn tải tăng: đường Reactive bậc t
 
 # 9. Độ tin cậy ----------------------------------------------------------------------
 s = new()
-title(s, "Kết quả có đáng tin không?", "Sáu kiểm tra trên cùng pipeline, mục 7.2 của notebook")
+title(s, "Kết quả có đáng tin không?", "Bảy kiểm tra trên cùng pipeline, mục 7.2 của notebook")
 picture(s, "07_luoi_W_h.png", 0.5, 1.75, 4.2, 3.0, "Mức giảm chi phí theo lưới W và h")
 picture(s, "08_theo_cell.png", 4.9, 1.75, 7.9, 3.0, "Mức giảm chi phí theo từng cell")
 pool_line = (f"Mô hình chung 8 cell: thắng {POOL['chung']} cell; học từ 7 cell khác: thắng {POOL['chuyen_giao']}"
              if POOL else "Mô hình chung 8 cell và chuyển giao sang cell chưa thấy: xem mục 7.2(f)")
 checks = [("Bootstrap theo ngày", "QR − Reactive = −0,20, KTC 95% [−0,28; −0,18], không chứa 0"),
           ("8 cell × 9 tổ hợp W × h", "thắng 8/8 cell (10,5–24,7%) và 9/9 tổ hợp (10–25%)"),
-          ("Rò rỉ và quá khớp", "xáo trộn tương lai không đổi đặc trưng; pinball test/train của QR = 1,06"),
+          ("Rò rỉ và tái lập", "xáo trộn tương lai không đổi đặc trưng; QR ra giống hệt trên Windows và Linux"),
           ("Tổng quát hóa", pool_line)]
 for i, (k, v) in enumerate(checks):
     y = 4.95 + i * 0.5
@@ -276,7 +276,7 @@ notes(s, "An. Ba câu hỏi giảng viên hay hỏi: có phải may mắn không
 # 10. Hạn chế ---------------------------------------------------------------------------
 s = new()
 title(s, "Hạn chế và điều nhóm học được", "Ghi rõ để người đọc biết kết quả đúng tới đâu")
-items = [("!", AMBER, "Có điểm cắt thất bại", "Ở 1/4 điểm cắt, validation chọn GBR và GBR thua Reactive 29%: GBR quá khớp (pinball test/train 1,56)."),
+items = [("!", AMBER, "GBR không tái lập được", "Cùng mã, cùng seed: GBR ra 1,11 trên Windows, 1,17 trên Linux; có lần được chọn rồi thua Reactive 29%."),
          ("!", AMBER, "Dữ liệu đã MinMax", "Không còn đơn vị gốc; sức chứa C là giả định (trung vị train / 8), không phải máy thật."),
          ("!", AMBER, "Chưa tách tầng priority", "Tải gộp production và batch; batch thường không cần auto-scaling nhanh."),
          ("✓", TEAL, "Bài học chính", "Chấm bằng chi phí của quyết định, không chỉ bằng sai số dự báo; chọn mô hình trên validation.")]
@@ -287,7 +287,7 @@ for i, (ic, col, h1, body) in enumerate(items):
     badge(s, x + 0.3, y + 0.3, ic, fill=col)
     text(s, x + 1.05, y + 0.3, 4.7, 0.55, h1, size=19, bold=True, color=NAVY)
     text(s, x + 1.05, y + 0.9, 4.7, 1.25, body, size=15)
-notes(s, "Hậu. Chủ động nói về fold thua 29% trước khi bị hỏi. Hạn chế 2 và 3 chính là lý do của hướng phát triển: "
+notes(s, "Hậu. Chủ động nói về việc GBR cho kết quả khác nhau giữa Windows và Linux (mục 7.2(g)) trước khi bị hỏi. Hạn chế 2 và 3 chính là lý do của hướng phát triển: "
          "tự trích dữ liệu BigQuery để có đơn vị thật và tách tầng production.")
 
 # 11. Kết luận -----------------------------------------------------------------------------
@@ -301,7 +301,7 @@ for i, (big, lab) in enumerate([("−17,5%", "chi phí cấp phát so với Reac
 text(s, 0.6, 3.8, 12.1, 0.5, "Hướng phát triển", size=22, bold=True, color=WHITE)
 text(s, 0.6, 4.35, 12.1, 2.4, [
     "Tự trích BigQuery: đơn vị thật, tách tầng production và batch, sức chứa máy thật",
-    "Điều chuẩn GBR mạnh hơn hoặc kết hợp QR với GBR để tránh fold thất bại",
+    "Điều chuẩn GBR mạnh hơn để mô hình ổn định và tái lập được giữa các môi trường",
     "Thêm RAM làm biến thứ hai; mô phỏng có thời gian thu hồi instance",
 ], size=17, color=WHITE, space_after=10)
 notes(s, "Hậu kết. Nhắc lại ba con số, rồi mời câu hỏi. Notebook nộp bài chạy Run All khoảng 1 phút, "
