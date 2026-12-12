@@ -1,6 +1,8 @@
 # Dữ liệu: tái tạo được bằng src/fetch_bigquery.py (BigQuery)
 # hoặc tải lại theo data/rossi2023/NGUON.txt (repo nguồn không ghi giấy phép)
-data/
+# Chỉ bỏ chuỗi Rossi (repo nguồn không ghi giấy phép); dữ liệu nhóm tự trích được commit để notebook chạy được ngay.
+data/rossi2023/*
+!data/rossi2023/NGUON.txt
 
 # Bài báo PDF: có bản quyền và nặng (~85 MB).
 # Chỉ commit tai_lieu/DANH_MUC_BAI_BAO.md (có link DOI/arXiv để tải lại).

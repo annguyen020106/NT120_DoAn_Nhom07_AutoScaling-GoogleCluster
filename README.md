@@ -4,11 +4,15 @@ Bản làm lại của đồ án đề 20, sửa trên nhánh `chillan` của Ng
 chuỗi tải gom từ bản đó gần như nhiễu trắng (ACF(1) ≈ 0,04, R² train ≈ 0) và không lọc alloc set, nên mọi mô hình
 suy biến thành cấp phát cố định. Bản này dùng **tải đầy đủ của 8 cell** ở độ phân giải 5 phút.
 
-**Notebook nộp bài:** [`Notebooks/NT120_DoAn_Nhom07_DuDoanTaiTrenCloudChoAutoScaling.ipynb`](Notebooks/NT120_DoAn_Nhom07_DuDoanTaiTrenCloudChoAutoScaling.ipynb),
-theo khung mẫu 13 mục của môn. Notebook tự tải chuỗi 5 phút đã trích sẵn của Rossi et al. (2023) nếu chưa có trong
-`data/rossi2023/`, chạy Run All trong khoảng 1 phút trên CPU, và lưu hình vào `Images/`.
+**Notebook nộp bài:** [`Notebooks/new_NT120_DoAn_Nhom07_DuBaoPhanViAutoScaling.ipynb`](Notebooks/new_NT120_DoAn_Nhom07_DuBaoPhanViAutoScaling.ipynb),
+theo khung mẫu 13 mục của môn, dùng dữ liệu 4 cell (e, b, g, h) tự trích từ BigQuery. Báo cáo kèm theo ở `bao_cao/`.
 
-Kết quả chính (cell e, độ trễ khởi tạo 10 phút, phạt cấp thiếu gấp 5): hồi quy phân vị tuyến tính giảm 17,5% chi phí
+**Notebook cũ:** [`Notebooks/NT120_DoAn_Nhom07_BanCu_ChieuAn.ipynb`](Notebooks/NT120_DoAn_Nhom07_BanCu_ChieuAn.ipynb)
+(trước đây tên `NT120_DoAn_Nhom07_DuDoanTaiTrenCloudChoAutoScaling.ipynb`), chỉ giữ để tham khảo. File này do Chiêu Ân tạo,
+đã được sửa ngày 10/12/2026 sang chuỗi của Rossi et al. (2023); bản gốc dùng Kaggle của Chiêu Ân nằm ở tag `v1-kaggle`.
+Phần mô tả và kết quả ngay dưới đây là của notebook cũ này.
+
+Kết quả của notebook cũ (cell e, độ trễ khởi tạo 10 phút, phạt cấp thiếu gấp 5): hồi quy phân vị tuyến tính giảm 17,5% chi phí
 cấp phát và gần một nửa số chu kỳ cấp thiếu so với Reactive kiểu HPA; giữ được trên 8/8 cell và 9/9 tổ hợp W × h.
 
 Bước tiếp theo: tự trích dữ liệu bằng BigQuery (phần "Tự trích dữ liệu" bên dưới) để có đơn vị thật và tách tầng production.
@@ -31,7 +35,8 @@ NT120_DoAn_Nhom07_AutoScaling-GoogleCluster/
 │   ├── fetch_bigquery.py         # chạy SQL trên BigQuery, lưu CSV vào data/
 │   └── quality.py                # các phép kiểm tra chất lượng + tiêu chí go/no-go
 ├── Notebooks/
-│   ├── NT120_DoAn_Nhom07_DuDoanTaiTrenCloudChoAutoScaling.ipynb   # notebook nộp bài
+│   ├── new_NT120_DoAn_Nhom07_DuBaoPhanViAutoScaling.ipynb  # notebook nộp bài
+│   ├── NT120_DoAn_Nhom07_BanCu_ChieuAn.ipynb          # notebook cũ, chỉ để tham khảo
 │   └── 00_kiem_tra_chat_luong_du_lieu.ipynb          # kiểm tra dữ liệu BigQuery tự trích
 ├── data/                         # CSV tải về (không đưa lên git)
 ├── Images/                       # hình do notebook nộp bài sinh ra
@@ -44,7 +49,7 @@ NT120_DoAn_Nhom07_AutoScaling-GoogleCluster/
 
 ```text
 pip install -r requirements.txt
-jupyter notebook Notebooks/NT120_DoAn_Nhom07_DuDoanTaiTrenCloudChoAutoScaling.ipynb   # Kernel → Restart & Run All
+jupyter notebook Notebooks/new_NT120_DoAn_Nhom07_DuBaoPhanViAutoScaling.ipynb   # Kernel → Restart & Run All
 ```
 
 ## Tự trích dữ liệu từ BigQuery

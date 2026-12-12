@@ -1,0 +1,5 @@
+Chuỗi CPU 5 phút đã chuẩn hóa MinMax của 8 cell Google cluster trace 2019 (gc19_a.csv ... gc19_h.csv).
+Nguồn: A. Rossi, A. Visentin, D. Carraro, S. Prestwich, K. N. Brown, "Forecasting Workload in Cloud Computing:
+Towards Uncertainty-Aware Predictions and Transfer Learning", arXiv:2303.13525, 2023 (xem kho mã đi kèm bài báo).
+Repo không kèm các file này vì nguồn không ghi giấy phép. Thiếu chúng, notebook vẫn chạy: chỉ bỏ cột tương quan
+với Rossi ở mục EDA và phụ lục 11.1(b). Muốn chạy đủ, tải về và đặt vào thư mục này.
